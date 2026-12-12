@@ -1,0 +1,17 @@
+import type { IDevice, ISubscription, IUser } from '../types/account';
+
+export const user: IUser = {
+	name: 'Анна',
+	email: 'anna@example.com',
+};
+
+export const subscription: ISubscription = {
+	isActive: true,
+	expiresAt: '2027-11-30',
+};
+
+export const initialDevices: IDevice[] = [
+	{ id: 1, name: 'Phone', type: 'Android' },
+	{ id: 2, name: 'PC', type: 'Windows' },
+	{ id: 3, name: 'Tablet', type: 'iOS' },
+];
