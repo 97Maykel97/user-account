@@ -1,75 +1,61 @@
-# React + TypeScript + Vite
+# Личный кабинет пользователя
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебное приложение личного кабинета.
 
-Currently, two official plugins are available:
+## Текущий прогресс
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Создан проект на Vite с React и TypeScript.
+- Подготовлена структура проекта по функциональным модулям.
+- Подключены SCSS Modules для изолированных стилей компонентов.
+- Добавлены TypeScript-модели пользователя, подписки и устройств.
+- Добавлены тестовые данные: пользователь, активная подписка и начальный список устройств.
+- Настроен Git-процесс с веткой `dev` и отдельными функциональными ветками.
 
-## React Compiler
+## Структура проекта
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+src/
+├── components/       # React-компоненты и их SCSS Modules
+├── data/             # Начальные тестовые данные
+├── hooks/            # Переиспользуемые React-хуки
+├── settings/         # Настройки приложения
+├── types/            # TypeScript-типы и интерфейсы
+├── utils/            # Функции для работы с датой и другие помощники
+├── App.tsx           # Корневой компонент приложения
+├── main.tsx          # Точка входа приложения
+└── index.scss        # Глобальные стили
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Технологии
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- React 19
+- TypeScript
+- Vite
+- SCSS Modules
+- React Hooks
+- localStorage
+- JavaScript Date API
+- ESLint
+- Git and GitHub
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Запланированные возможности
 
+- Компоненты информации о пользователе и подписке.
+- Список устройств с поиском, добавлением, редактированием и удалением.
+- Валидация формы.
+- Сохранение устройств в `localStorage`.
+- Форматирование даты окончания подписки и расчёт оставшихся дней.
+- Общие настройки приложения, реализованные как singleton.
+
+## Локальный запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Для создания production-сборки:
+
+```bash
+npm run build
 ```
