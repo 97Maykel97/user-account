@@ -1,8 +1,10 @@
 export type TDeviceType = 'Windows' | 'Android' | 'iOS';
+export type TGender = 'female' | 'male';
 
 export interface IUser {
 	name: string;
 	email: string;
+	gender: TGender;
 }
 
 export interface ISubscription {

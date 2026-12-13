@@ -3,6 +3,7 @@ import type { IDevice, ISubscription, IUser } from '../types/account';
 export const user: IUser = {
 	name: 'Анна',
 	email: 'anna@example.com',
+	gender: 'female',
 };
 
 export const subscription: ISubscription = {

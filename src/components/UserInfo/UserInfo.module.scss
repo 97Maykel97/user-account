@@ -1,0 +1,75 @@
+.card {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	width: min(100%, 460px);
+	gap: 22px;
+	padding: 26px 28px;
+	border: 1px solid transparent;
+	border-radius: 16px;
+	background: #d7e8fb;
+
+	> div {
+		min-width: 0;
+		flex: 1;
+		padding-left: 22px;
+		border-left: 1px solid #b6cbee;
+	}
+}
+
+.avatar {
+	width: 72px;
+	height: 72px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.title {
+	margin: 0 0 7px;
+	color: #102449;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 24px;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+
+.greeting {
+	margin: 0 0 2px;
+	color: #263f68;
+	font-size: 17px;
+	overflow-wrap: anywhere;
+}
+
+.email {
+	display: block;
+	margin: 0;
+	color: #526b93;
+	font-size: 16px;
+	text-decoration: none;
+	overflow-wrap: anywhere;
+
+	a {
+		display: inline;
+	}
+
+	a:hover {
+		text-decoration: underline;
+	}
+}
+
+@media (width <= 500px) {
+	.card {
+		gap: 16px;
+		padding: 20px;
+	}
+
+	.avatar {
+		width: 56px;
+		height: 56px;
+	}
+
+	.card > div {
+		padding-left: 16px;
+	}
+}
