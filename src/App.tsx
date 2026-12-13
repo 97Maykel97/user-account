@@ -1,5 +1,6 @@
 import UserInfo from './components/UserInfo/UserInfo';
-import { user } from './data/account';
+import SubscriptionInfo from './components/SubscriptionInfo/SubscriptionInfo';
+import { user, subscription } from './data/account';
 import styles from './App.module.scss';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
 				</header>
 
 				<UserInfo user={user} />
+				<SubscriptionInfo subscription={subscription} />
 			</div>
 		</main>
 	);
