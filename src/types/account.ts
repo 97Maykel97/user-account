@@ -1,4 +1,5 @@
 export type TDeviceType = 'Windows' | 'Android' | 'iOS';
+export type TDeviceKind = 'phone' | 'pc' | 'tablet';
 export type TGender = 'female' | 'male';
 
 export interface IUser {
@@ -16,4 +17,5 @@ export interface IDevice {
 	id: number;
 	name: string;
 	type: TDeviceType;
+	kind: TDeviceKind;
 }
