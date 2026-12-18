@@ -1,0 +1,53 @@
+.card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: min(100%, 460px);
+	min-width: 0;
+	min-height: 67px;
+	padding: 16px 24px;
+	border: 1px solid #8eb8ed;
+	border-radius: 12px;
+	background: #e8f2ff;
+	color: #263f68;
+	overflow-wrap: anywhere;
+}
+
+.title {
+	min-width: 0;
+	margin: 0;
+	color: #102449;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-size: 20px;
+	line-height: 1.25;
+}
+
+.detail {
+	flex: 0 0 108px;
+	margin: 0;
+	white-space: nowrap;
+	font-size: 16px;
+	color: #526b93;
+	font-family: Georgia, 'Times New Roman', serif;
+	font-style: italic;
+	text-align: left;
+	line-height: 1.5;
+}
+
+@media (width <= 500px) {
+	.card {
+		padding: 16px 18px;
+	}
+}
+
+@media (width <= 360px) {
+	.card {
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.detail {
+		flex-basis: auto;
+	}
+}

@@ -1,6 +1,7 @@
 import UserInfo from './components/UserInfo/UserInfo';
 import SubscriptionInfo from './components/SubscriptionInfo/SubscriptionInfo';
-import { user, subscription } from './data/account';
+import DeviceList from './components/DeviceList/DeviceList';
+import { user, subscription, initialDevices } from './data/account';
 import styles from './App.module.scss';
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
 
 				<UserInfo user={user} />
 				<SubscriptionInfo subscription={subscription} />
+				<DeviceList devices={initialDevices} />
 			</div>
 		</main>
 	);
