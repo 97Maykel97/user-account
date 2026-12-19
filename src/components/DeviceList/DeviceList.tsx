@@ -9,6 +9,7 @@ interface IDeviceListProps {
 	totalDevices: number;
 	isSearching: boolean;
 	matchedCount: number;
+	hasPagination: boolean;
 	onDeleteDevice: (id: number) => void;
 	onRenameDevice: (id: number, name: string) => void;
 }
@@ -18,11 +19,12 @@ function DeviceList({
 	totalDevices,
 	isSearching,
 	matchedCount,
+	hasPagination,
 	onDeleteDevice,
 	onRenameDevice,
 }: IDeviceListProps) {
 	return (
-		<section className={styles.list}>
+		<section className={`${styles.list} ${hasPagination ? styles.paginated : ''}`}>
 			<h2 className={styles.title}>Мои устройства</h2>
 
 			<p className={styles.count}>

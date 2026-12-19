@@ -1,7 +1,17 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 
-import { deviceKinds, deviceTypes, MAX_DEVICE_NAME_LENGTH } from '../../data/deviceOptions';
+import {
+	COMPUTER_DEVICE_KIND,
+	COMPUTER_FALLBACK_TYPE,
+	COMPUTER_UNSUPPORTED_TYPE,
+	DEFAULT_DEVICE_KIND,
+	DEFAULT_DEVICE_TYPE,
+	deviceKinds,
+	deviceTypes,
+	MAX_DEVICE_NAME_LENGTH,
+} from '../../data/deviceOptions';
+import { validateDeviceName } from '../../utils/deviceName';
 
 import type { TDeviceKind, TDeviceType } from '../../types/account';
 
@@ -13,14 +23,14 @@ interface IDeviceFormProps {
 
 function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 	const [name, setName] = useState('');
-	const [type, setType] = useState<TDeviceType>('Android');
-	const [kind, setKind] = useState<TDeviceKind>('phone');
+	const [type, setType] = useState<TDeviceType>(DEFAULT_DEVICE_TYPE);
+	const [kind, setKind] = useState<TDeviceKind>(DEFAULT_DEVICE_KIND);
 	const [error, setError] = useState('');
 
 	function handleKindChange(nextKind: TDeviceKind) {
 		setKind(nextKind);
-		if (nextKind === 'pc' && type === 'Android') {
-			setType('Windows');
+		if (nextKind === COMPUTER_DEVICE_KIND && type === COMPUTER_UNSUPPORTED_TYPE) {
+			setType(COMPUTER_FALLBACK_TYPE);
 		}
 	}
 
@@ -29,20 +39,16 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 
 		const trimmedName = name.trim();
 
-		if (!trimmedName) {
-			setError('Введите название устройства.');
-			return;
-		}
-
-		if (trimmedName.length > MAX_DEVICE_NAME_LENGTH) {
-			setError(`Название должно быть не длиннее ${MAX_DEVICE_NAME_LENGTH} символов.`);
+		const validationError = validateDeviceName(trimmedName);
+		if (validationError) {
+			setError(validationError);
 			return;
 		}
 
 		onAddDevice(trimmedName, type, kind);
 		setName('');
-		setType('Android');
-		setKind('phone');
+		setType(DEFAULT_DEVICE_TYPE);
+		setKind(DEFAULT_DEVICE_KIND);
 		setError('');
 	}
 
@@ -78,7 +84,7 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 					onChange={event => setType(event.target.value as TDeviceType)}
 				>
 					{deviceTypes.map(option => (
-						<option key={option} value={option} disabled={kind === 'pc' && option === 'Android'}>
+						<option key={option} value={option} disabled={kind === COMPUTER_DEVICE_KIND && option === COMPUTER_UNSUPPORTED_TYPE}>
 							{option}
 						</option>
 					))}

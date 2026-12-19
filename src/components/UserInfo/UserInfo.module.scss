@@ -2,12 +2,12 @@
 	display: flex;
 	align-items: center;
 	min-width: 0;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	gap: 22px;
 	padding: 26px 28px;
 	border: 1px solid transparent;
 	border-radius: 16px;
-	background: #d7e8fb;
+	background: var(--color-panel);
 
 	> div {
 		min-width: 0;
@@ -27,7 +27,7 @@
 
 .title {
 	margin: 0 0 7px;
-	color: #102449;
+	color: var(--color-text-heading);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 24px;
 	letter-spacing: -0.02em;
@@ -36,7 +36,7 @@
 
 .greeting {
 	margin: 0 0 2px;
-	color: #263f68;
+	color: var(--color-text);
 	font-size: 17px;
 	overflow-wrap: anywhere;
 }
@@ -44,7 +44,7 @@
 .email {
 	display: block;
 	margin: 0;
-	color: #526b93;
+	color: var(--color-text-muted);
 	font-size: 16px;
 	text-decoration: none;
 	overflow-wrap: anywhere;

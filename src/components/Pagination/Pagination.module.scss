@@ -4,9 +4,9 @@
 	align-items: center;
 	justify-content: center;
 	gap: 10px;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	min-width: 0;
-	color: #263f68;
+	color: var(--color-text);
 	font-size: 14px;
 
 	span {
@@ -18,16 +18,16 @@
 	button {
 		max-width: 100%;
 		padding: 9px 14px;
-		border: 1px solid #8eb8ed;
+		border: 1px solid var(--color-border);
 		border-radius: 8px;
-		background: #e8f2ff;
+		background: var(--color-card);
 		color: #234d7f;
 		font-weight: 600;
 		cursor: pointer;
 		overflow-wrap: anywhere;
 
 		&:hover:not(:disabled) {
-			background: #d7e8fb;
+			background: var(--color-panel);
 		}
 
 		&:focus-visible {

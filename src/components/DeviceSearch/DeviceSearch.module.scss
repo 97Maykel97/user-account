@@ -1,12 +1,12 @@
 .search {
 	display: grid;
 	gap: 10px;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	min-width: 0;
 	padding: 20px 24px;
 	border-radius: 16px;
-	background: #d7e8fb;
-	color: #102449;
+	background: var(--color-panel);
+	color: var(--color-text-heading);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 20px;
 	font-weight: 700;
@@ -18,8 +18,8 @@
 		padding: 12px 14px;
 		border: 1px solid #a4c5ef;
 		border-radius: 10px;
-		background: #f8faff;
-		color: #102449;
+		background: var(--color-page);
+		color: var(--color-text-heading);
 		font-family: system-ui, sans-serif;
 		font-size: 15px;
 		font-weight: 400;

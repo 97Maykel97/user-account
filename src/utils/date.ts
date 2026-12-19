@@ -1,10 +1,17 @@
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+const russianPlurals = new Intl.PluralRules('ru');
+const dayWords: Partial<Record<Intl.LDMLPluralRule, string>> = {
+	one: 'день',
+	few: 'дня',
+	many: 'дней',
+};
+
 export function formatDate(date: string): string {
 	return date.split('-').reverse().join('.');
 }
 
-export function getDaysRemaining(expiresAt: string): number {
+export function getDaysRemaining(expiresAt: string, today = new Date()): number {
 	const [year, month, day] = expiresAt.split('-').map(Number);
-	const today = new Date();
 
 	const expirationDate = Date.UTC(year, month - 1, day);
 	const currentDate = Date.UTC(
@@ -13,18 +20,11 @@ export function getDaysRemaining(expiresAt: string): number {
 		today.getDate(),
 	);
 
-	const millisecondsInDay = 24 * 60 * 60 * 1000;
-	return (expirationDate - currentDate) / millisecondsInDay;
+	return (expirationDate - currentDate) / MILLISECONDS_PER_DAY;
 }
 
 function getDayWord(days: number): string {
-	const lastTwoDigits = days % 100;
-	const lastDigit = days % 10;
-
-	if (lastTwoDigits >= 11 && lastTwoDigits <= 14) return 'дней';
-	if (lastDigit === 1) return 'день';
-	if (lastDigit >= 2 && lastDigit <= 4) return 'дня';
-	return 'дней';
+	return dayWords[russianPlurals.select(days)] ?? 'дней';
 }
 
 export function getExpirationMessage(daysRemaining: number): string {

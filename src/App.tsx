@@ -17,28 +17,32 @@ import type { TDeviceKind, TDeviceType } from './types/account';
 
 import styles from './App.module.scss';
 
+const DEVICES_STORAGE_KEY = 'devices';
+const FIRST_PAGE = 1;
+
 function App() {
 	const [devices, setDevices, hasStorageError] = useLocalStorage(
-		'devices',
+		DEVICES_STORAGE_KEY,
 		initialDevices,
 		isDeviceList,
 	);
 	const [search, setSearch] = useState('');
-	const [page, setPage] = useState(1);
+	const [page, setPage] = useState(FIRST_PAGE);
+	const normalizedSearch = search.trim().toLowerCase();
 
 	const filteredDevices = devices.filter(device =>
-		device.name.toLowerCase().includes(search.trim().toLowerCase()),
+		device.name.toLowerCase().includes(normalizedSearch),
 	);
 
 	const devicesPerPage = appSettings.getDevicesPerPage();
 
 	const totalPages = Math.max(
-		1,
+		FIRST_PAGE,
 		Math.ceil(filteredDevices.length / devicesPerPage),
 	);
 
 	const currentPage = Math.min(page, totalPages);
-	const startIndex = (currentPage - 1) * devicesPerPage;
+	const startIndex = (currentPage - FIRST_PAGE) * devicesPerPage;
 
 	const pageDevices = filteredDevices.slice(
 		startIndex,
@@ -91,7 +95,7 @@ function App() {
 					search={search}
 					onSearchChange={value => {
 						setSearch(value);
-						setPage(1);
+						setPage(FIRST_PAGE);
 					}}
 				/>
 
@@ -105,8 +109,9 @@ function App() {
 				<DeviceList
 					devices={pageDevices}
 					matchedCount={filteredDevices.length}
+					hasPagination={totalPages > FIRST_PAGE}
 					totalDevices={devices.length}
-					isSearching={search.trim().length > 0}
+					isSearching={normalizedSearch.length > 0}
 					onDeleteDevice={handleDeleteDevice}
 					onRenameDevice={handleRenameDevice}
 				/>

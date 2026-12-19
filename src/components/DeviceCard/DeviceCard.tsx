@@ -5,6 +5,7 @@ import pcIcon from '../../assets/device-pc.svg';
 import tabletIcon from '../../assets/device-tablet.svg';
 
 import { MAX_DEVICE_NAME_LENGTH } from '../../data/deviceOptions';
+import { validateDeviceName } from '../../utils/deviceName';
 
 import type { IDevice, TDeviceKind } from '../../types/account';
 
@@ -34,13 +35,9 @@ function DeviceCard({
 	function handleSave() {
 		const trimmedName = editedName.trim();
 
-		if (!trimmedName) {
-			setError('Введите название устройства.');
-			return;
-		}
-
-		if (trimmedName.length > MAX_DEVICE_NAME_LENGTH) {
-			setError(`Не более ${MAX_DEVICE_NAME_LENGTH} символов.`);
+		const validationError = validateDeviceName(trimmedName);
+		if (validationError) {
+			setError(validationError);
 			return;
 		}
 

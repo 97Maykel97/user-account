@@ -4,14 +4,14 @@
 	align-items: center;
 	column-gap: 12px;
 	row-gap: 3px;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	min-width: 0;
 	min-height: 67px;
 	padding: 14px 16px;
-	border: 1px solid #8eb8ed;
+	border: 1px solid var(--color-border);
 	border-radius: 12px;
-	background: #e8f2ff;
-	color: #263f68;
+	background: var(--color-card);
+	color: var(--color-text);
 	overflow-wrap: anywhere;
 
 	> button {
@@ -25,7 +25,7 @@
 		border: 1px solid #b9cde6;
 		border-radius: 8px;
 		background: transparent;
-		color: #526b93;
+		color: var(--color-text-muted);
 		font-size: 15px;
 		cursor: pointer;
 
@@ -60,7 +60,7 @@
 	min-width: 0;
 	margin: 0;
 	overflow-wrap: anywhere;
-	color: #102449;
+	color: var(--color-text-heading);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 20px;
 	line-height: 1.25;
@@ -74,7 +74,7 @@
 	margin: 0;
 	overflow-wrap: anywhere;
 	font-size: 16px;
-	color: #526b93;
+	color: var(--color-text-muted);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-style: italic;
 	text-align: left;
@@ -90,10 +90,10 @@
 		width: 100%;
 		min-width: 0;
 		padding: 8px;
-		border: 1px solid #8eb8ed;
+		border: 1px solid var(--color-border);
 		border-radius: 8px;
 		background: #fff;
-		color: #102449;
+		color: var(--color-text-heading);
 		font: inherit;
 	}
 }
@@ -116,15 +116,15 @@
 	button {
 		max-width: 100%;
 		padding: 6px 10px;
-		border: 1px solid #8eb8ed;
+		border: 1px solid var(--color-border);
 		border-radius: 8px;
-		background: #f8faff;
+		background: var(--color-page);
 		color: #234d7f;
 		font: inherit;
 		cursor: pointer;
 		overflow-wrap: anywhere;
 
-		&:hover { background: #d7e8fb; }
+		&:hover { background: var(--color-panel); }
 		&:focus-visible { outline: 2px solid #285d9f; outline-offset: 2px; }
 	}
 }

@@ -1,12 +1,12 @@
 .form {
 	display: grid;
 	gap: 16px;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	min-width: 0;
 	padding: 24px;
 	border-radius: 16px;
-	background: #d7e8fb;
-	color: #263f68;
+	background: var(--color-panel);
+	color: var(--color-text);
 	overflow-wrap: anywhere;
 
 	label {
@@ -21,10 +21,10 @@
 		width: 100%;
 		min-width: 0;
 		padding: 10px 12px;
-		border: 1px solid #8eb8ed;
+		border: 1px solid var(--color-border);
 		border-radius: 8px;
-		background: #f8faff;
-		color: #102449;
+		background: var(--color-page);
+		color: var(--color-text-heading);
 
 		&:focus-visible {
 			outline: 2px solid #376eb3;
@@ -46,7 +46,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid #102449;
+			outline: 2px solid var(--color-text-heading);
 			outline-offset: 2px;
 		}
 	}
@@ -60,7 +60,7 @@
 
 .title {
 	margin: 0;
-	color: #102449;
+	color: var(--color-text-heading);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 24px;
 	text-align: center;

@@ -3,16 +3,16 @@
 	display: grid;
 	align-content: start;
 	gap: 10px;
-	width: min(100%, 460px);
+	width: min(100%, var(--content-card-width));
 	min-width: 0;
 	padding: 24px;
 	border-radius: 16px;
-	background: #d7e8fb;
+	background: var(--color-panel);
 }
 
-/* Reserve room for five device cards when pagination is visible. */
-.list:has(+ div) {
-	min-height: 500px;
+/* Reserve room for the default page of device cards. */
+.paginated {
+	min-height: var(--paginated-device-list-min-height);
 }
 
 @media (width <= 500px) {
@@ -23,7 +23,7 @@
 
 .title {
 	margin: 0;
-	color: #102449;
+	color: var(--color-text-heading);
 	font-family: Georgia, 'Times New Roman', serif;
 	font-size: 24px;
 	line-height: 1.25;
@@ -33,7 +33,7 @@
 
 .count {
 	margin: 0 0 8px;
-	color: #526b93;
+	color: var(--color-text-muted);
 	font-size: 14px;
 	line-height: 1.5;
 	text-align: center;
@@ -46,7 +46,7 @@
 	padding: 14px 16px;
 	border: 1px solid #bfd5f2;
 	border-radius: 12px;
-	background: #e8f2ff;
+	background: var(--color-card);
 	font-size: 15px;
 	line-height: 1.6;
 }
