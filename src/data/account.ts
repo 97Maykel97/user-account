@@ -14,7 +14,7 @@ export const user2: IUser = {
 
 export const subscription: ISubscription = {
 	isActive: true,
-	expiresAt: '2027-11-30',
+	expiresAt: '2027-12-19',
 };
 
 export const initialDevices: IDevice[] = [

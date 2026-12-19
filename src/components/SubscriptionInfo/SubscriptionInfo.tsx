@@ -1,4 +1,4 @@
-import { formatDate } from '../../utils/date';
+import { formatDate, getDaysRemaining, getExpirationMessage } from '../../utils/date';
 
 import type { ISubscription } from '../../types/account';
 
@@ -9,6 +9,8 @@ interface ISubscriptionInfoProps {
 }
 
 function SubscriptionInfo({ subscription }: ISubscriptionInfoProps) {
+	const daysRemaining = getDaysRemaining(subscription.expiresAt);
+
 	return (
 		<section className={styles.card}>
 			<h2 className={styles.title}>Моя подписка</h2>
@@ -19,6 +21,10 @@ function SubscriptionInfo({ subscription }: ISubscriptionInfoProps) {
 
 			<p className={styles.detail}>
 				Действует до: {formatDate(subscription.expiresAt)}
+			</p>
+
+			<p className={styles.detail}>
+				{getExpirationMessage(daysRemaining)}
 			</p>
 		</section>
 	);

@@ -2,11 +2,12 @@
 	display: grid;
 	grid-template-columns: 40px minmax(0, 1fr) minmax(0, 108px) 36px;
 	align-items: center;
-	gap: 12px;
+	column-gap: 12px;
+	row-gap: 3px;
 	width: min(100%, 460px);
 	min-width: 0;
 	min-height: 67px;
-	padding: 16px 18px;
+	padding: 14px 16px;
 	border: 1px solid #8eb8ed;
 	border-radius: 12px;
 	background: #e8f2ff;
@@ -14,6 +15,8 @@
 	overflow-wrap: anywhere;
 
 	> button {
+		grid-column: 4;
+		grid-row: 1 / 3;
 		display: grid;
 		place-items: center;
 		width: 36px;
@@ -40,6 +43,8 @@
 }
 
 .icon {
+	grid-column: 1;
+	grid-row: 1 / 3;
 	width: 40px;
 	height: 40px;
 	padding: 8px;
@@ -49,6 +54,9 @@
 }
 
 .title {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: end;
 	min-width: 0;
 	margin: 0;
 	overflow-wrap: anywhere;
@@ -59,6 +67,8 @@
 }
 
 .detail {
+	grid-column: 3;
+	grid-row: 1 / 3;
 	min-width: 0;
 	max-width: 100%;
 	margin: 0;
@@ -71,6 +81,75 @@
 	line-height: 1.5;
 }
 
+.editor {
+	min-width: 0;
+	grid-column: 1 / -1;
+	grid-row: 2;
+
+	input {
+		width: 100%;
+		min-width: 0;
+		padding: 8px;
+		border: 1px solid #8eb8ed;
+		border-radius: 8px;
+		background: #fff;
+		color: #102449;
+		font: inherit;
+	}
+}
+
+.error {
+	margin: 6px 0 0;
+	color: #a12f3c;
+	font-size: 14px;
+	overflow-wrap: anywhere;
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	grid-column: 2;
+	grid-row: 2;
+	min-width: 0;
+
+	button {
+		max-width: 100%;
+		padding: 6px 10px;
+		border: 1px solid #8eb8ed;
+		border-radius: 8px;
+		background: #f8faff;
+		color: #234d7f;
+		font: inherit;
+		cursor: pointer;
+		overflow-wrap: anywhere;
+
+		&:hover { background: #d7e8fb; }
+		&:focus-visible { outline: 2px solid #285d9f; outline-offset: 2px; }
+	}
+}
+
+.editor .actions { margin-top: 8px; }
+
+.card > .actions button {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: #426b9c;
+	font-size: 13px;
+	text-align: left;
+
+	&:hover {
+		background: transparent;
+		color: #163f75;
+		text-decoration: underline;
+	}
+}
+
+.card:has(.editor) .detail { grid-column: 3; grid-row: 1; }
+.card:has(.editor) > button { grid-column: 4; grid-row: 1; }
+.card:has(.editor) .icon { grid-row: 1; }
+
 @container (max-width: 360px) {
 	.card {
 		grid-template-columns: 40px minmax(0, 1fr) 36px;
@@ -80,10 +159,18 @@
 
 	.detail {
 		grid-column: 2;
+		grid-row: 2;
 	}
 
 	.card > button {
 		grid-column: 3;
-		grid-row: 1 / 3;
+		grid-row: 1 / 4;
 	}
+
+	.card > .actions { grid-column: 2; grid-row: 3; }
+	.icon { grid-row: 1 / 4; }
+	.title { align-self: center; }
+
+	.card:has(.editor) .detail { grid-column: 2; grid-row: 1; }
+	.card:has(.editor) > button { grid-column: 3; grid-row: 1; }
 }

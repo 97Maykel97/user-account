@@ -10,6 +10,7 @@ import Pagination from './components/Pagination/Pagination';
 import { useLocalStorage } from './hooks/useLocalStorage';
 
 import { user, subscription, initialDevices } from './data/account';
+import { appSettings } from './settings/appSettings';
 import { isDeviceList } from './utils/deviceValidation';
 
 import type { TDeviceKind, TDeviceType } from './types/account';
@@ -29,7 +30,7 @@ function App() {
 		device.name.toLowerCase().includes(search.trim().toLowerCase()),
 	);
 
-	const devicesPerPage = 5;
+	const devicesPerPage = appSettings.getDevicesPerPage();
 
 	const totalPages = Math.max(
 		1,
@@ -58,6 +59,14 @@ function App() {
 
 			return [...currentDevices, newDevice];
 		});
+	}
+
+	function handleRenameDevice(id: number, name: string) {
+		setDevices(currentDevices =>
+			currentDevices.map(device =>
+				device.id === id ? { ...device, name } : device,
+			),
+		);
 	}
 
 	function handleDeleteDevice(id: number) {
@@ -99,6 +108,7 @@ function App() {
 					totalDevices={devices.length}
 					isSearching={search.trim().length > 0}
 					onDeleteDevice={handleDeleteDevice}
+					onRenameDevice={handleRenameDevice}
 				/>
 				<Pagination
 					currentPage={currentPage}

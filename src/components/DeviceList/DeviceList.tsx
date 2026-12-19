@@ -8,8 +8,9 @@ interface IDeviceListProps {
 	devices: IDevice[];
 	totalDevices: number;
 	isSearching: boolean;
-	onDeleteDevice: (id: number) => void;
 	matchedCount: number;
+	onDeleteDevice: (id: number) => void;
+	onRenameDevice: (id: number, name: string) => void;
 }
 
 function DeviceList({
@@ -18,10 +19,12 @@ function DeviceList({
 	isSearching,
 	matchedCount,
 	onDeleteDevice,
+	onRenameDevice,
 }: IDeviceListProps) {
 	return (
 		<section className={styles.list}>
 			<h2 className={styles.title}>Мои устройства</h2>
+
 			<p className={styles.count}>
 				{totalDevices === 0
 					? 'У вас пока нет подключённых устройств'
@@ -37,6 +40,7 @@ function DeviceList({
 					key={device.id}
 					device={device}
 					onDeleteDevice={onDeleteDevice}
+					onRenameDevice={onRenameDevice}
 				/>
 			))}
 		</section>
