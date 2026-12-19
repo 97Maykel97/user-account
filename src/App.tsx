@@ -4,12 +4,36 @@ import UserInfo from './components/UserInfo/UserInfo';
 import SubscriptionInfo from './components/SubscriptionInfo/SubscriptionInfo';
 import DeviceList from './components/DeviceList/DeviceList';
 import DeviceForm from './components/DeviceForm/DeviceForm';
+import DeviceSearch from './components/DeviceSearch/DeviceSearch';
+import Pagination from './components/Pagination/Pagination';
+
 import { user, subscription, initialDevices } from './data/account';
 import type { TDeviceKind, TDeviceType } from './types/account';
 import styles from './App.module.scss';
 
 function App() {
 	const [devices, setDevices] = useState(initialDevices);
+	const [search, setSearch] = useState('');
+	const [page, setPage] = useState(1);
+
+	const filteredDevices = devices.filter(device =>
+		device.name.toLowerCase().includes(search.trim().toLowerCase()),
+	);
+
+	const devicesPerPage = 5;
+
+	const totalPages = Math.max(
+		1,
+		Math.ceil(filteredDevices.length / devicesPerPage),
+	);
+
+	const currentPage = Math.min(page, totalPages);
+	const startIndex = (currentPage - 1) * devicesPerPage;
+
+	const pageDevices = filteredDevices.slice(
+		startIndex,
+		startIndex + devicesPerPage,
+	);
 
 	function handleAddDevice(name: string, type: TDeviceType, kind: TDeviceKind) {
 		setDevices(currentDevices => {
@@ -45,7 +69,25 @@ function App() {
 
 				<UserInfo user={user} />
 				<SubscriptionInfo subscription={subscription} />
-				<DeviceList devices={devices} onDeleteDevice={handleDeleteDevice} />
+				<DeviceSearch
+					search={search}
+					onSearchChange={value => {
+						setSearch(value);
+						setPage(1);
+					}}
+				/>
+				<DeviceList
+					devices={pageDevices}
+					matchedCount={filteredDevices.length}
+					totalDevices={devices.length}
+					isSearching={search.trim().length > 0}
+					onDeleteDevice={handleDeleteDevice}
+				/>
+				<Pagination
+					currentPage={currentPage}
+					totalPages={totalPages}
+					onPageChange={setPage}
+				/>
 				<DeviceForm onAddDevice={handleAddDevice} />
 			</div>
 		</main>

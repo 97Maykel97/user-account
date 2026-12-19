@@ -4,17 +4,30 @@ import styles from './DeviceList.module.scss';
 
 interface IDeviceListProps {
 	devices: IDevice[];
+	totalDevices: number;
+	isSearching: boolean;
 	onDeleteDevice: (id: number) => void;
+	matchedCount: number;
 }
 
-function DeviceList({ devices, onDeleteDevice }: IDeviceListProps) {
+function DeviceList({
+	devices,
+	totalDevices,
+	isSearching,
+	matchedCount,
+	onDeleteDevice,
+}: IDeviceListProps) {
 	return (
 		<section className={styles.list}>
 			<h2 className={styles.title}>Мои устройства</h2>
 			<p className={styles.count}>
-				{devices.length === 0
+				{totalDevices === 0
 					? 'У вас пока нет подключённых устройств'
-					: `Всего устройств: ${devices.length}`}
+					: matchedCount === 0
+						? 'Устройства не найдены. Попробуйте изменить запрос.'
+						: isSearching
+							? `Найдено: ${matchedCount} из ${totalDevices}`
+							: `Всего устройств: ${totalDevices}`}
 			</p>
 
 			{devices.map(device => (
