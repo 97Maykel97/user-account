@@ -1,7 +1,9 @@
-import type { IDevice, TDeviceKind } from '../../types/account';
 import phoneIcon from '../../assets/device-phone.svg';
 import pcIcon from '../../assets/device-pc.svg';
 import tabletIcon from '../../assets/device-tablet.svg';
+
+import type { IDevice, TDeviceKind } from '../../types/account';
+
 import styles from './DeviceCard.module.scss';
 
 interface IDeviceCardProps {

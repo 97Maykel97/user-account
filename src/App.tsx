@@ -7,12 +7,21 @@ import DeviceForm from './components/DeviceForm/DeviceForm';
 import DeviceSearch from './components/DeviceSearch/DeviceSearch';
 import Pagination from './components/Pagination/Pagination';
 
+import { useLocalStorage } from './hooks/useLocalStorage';
+
 import { user, subscription, initialDevices } from './data/account';
+import { isDeviceList } from './utils/deviceValidation';
+
 import type { TDeviceKind, TDeviceType } from './types/account';
+
 import styles from './App.module.scss';
 
 function App() {
-	const [devices, setDevices] = useState(initialDevices);
+	const [devices, setDevices, hasStorageError] = useLocalStorage(
+		'devices',
+		initialDevices,
+		isDeviceList,
+	);
 	const [search, setSearch] = useState('');
 	const [page, setPage] = useState(1);
 
@@ -76,6 +85,14 @@ function App() {
 						setPage(1);
 					}}
 				/>
+
+				{hasStorageError && (
+					<p role='alert'>
+						Не удалось прочитать сохранённые устройства. Изменения не
+						сохраняются.
+					</p>
+				)}
+
 				<DeviceList
 					devices={pageDevices}
 					matchedCount={filteredDevices.length}

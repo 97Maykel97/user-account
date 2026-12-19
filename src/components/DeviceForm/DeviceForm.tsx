@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import type { TDeviceKind, TDeviceType } from '../../types/account';
 import type { FormEvent } from 'react';
+
+import { deviceKinds, deviceTypes, MAX_DEVICE_NAME_LENGTH } from '../../data/deviceOptions';
+
+import type { TDeviceKind, TDeviceType } from '../../types/account';
+
 import styles from './DeviceForm.module.scss';
 
 interface IDeviceFormProps {
@@ -30,6 +34,11 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 			return;
 		}
 
+		if (trimmedName.length > MAX_DEVICE_NAME_LENGTH) {
+			setError(`Название должно быть не длиннее ${MAX_DEVICE_NAME_LENGTH} символов.`);
+			return;
+		}
+
 		onAddDevice(trimmedName, type, kind);
 		setName('');
 		setType('Android');
@@ -44,6 +53,7 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 				Название устройства:
 				<input
 					type='text'
+					maxLength={MAX_DEVICE_NAME_LENGTH}
 					value={name}
 					onChange={event => setName(event.target.value)}
 				/>
@@ -54,9 +64,11 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 					value={kind}
 					onChange={event => handleKindChange(event.target.value as TDeviceKind)}
 				>
-					<option value='phone'>Телефон</option>
-					<option value='pc'>Компьютер</option>
-					<option value='tablet'>Планшет</option>
+					{deviceKinds.map(option => (
+						<option key={option.value} value={option.value}>
+							{option.label}
+						</option>
+					))}
 				</select>
 			</label>
 			<label>
@@ -65,9 +77,11 @@ function DeviceForm({ onAddDevice }: IDeviceFormProps) {
 					value={type}
 					onChange={event => setType(event.target.value as TDeviceType)}
 				>
-					<option value='Android' disabled={kind === 'pc'}>Android</option>
-					<option value='Windows'>Windows</option>
-					<option value='iOS'>iOS</option>
+					{deviceTypes.map(option => (
+						<option key={option} value={option} disabled={kind === 'pc' && option === 'Android'}>
+							{option}
+						</option>
+					))}
 				</select>
 			</label>
 			{error && <p>{error}</p>}

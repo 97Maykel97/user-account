@@ -1,5 +1,7 @@
-export type TDeviceType = 'Windows' | 'Android' | 'iOS';
-export type TDeviceKind = 'phone' | 'pc' | 'tablet';
+import { deviceKinds, deviceTypes } from '../data/deviceOptions';
+
+export type TDeviceType = (typeof deviceTypes)[number];
+export type TDeviceKind = (typeof deviceKinds)[number]['value'];
 export type TGender = 'female' | 'male';
 
 export interface IUser {

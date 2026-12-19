@@ -1,5 +1,7 @@
-import type { ISubscription } from '../../types/account';
 import { formatDate } from '../../utils/date';
+
+import type { ISubscription } from '../../types/account';
+
 import styles from './SubscriptionInfo.module.scss';
 
 interface ISubscriptionInfoProps {

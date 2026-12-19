@@ -1,5 +1,7 @@
-import type { IDevice } from '../../types/account';
 import DeviceCard from '../DeviceCard/DeviceCard';
+
+import type { IDevice } from '../../types/account';
+
 import styles from './DeviceList.module.scss';
 
 interface IDeviceListProps {

@@ -41,6 +41,22 @@
 	line-height: 1.6;
 }
 
+.container > [role='alert'] {
+	width: min(100%, 460px);
+	min-width: 0;
+	margin: 0;
+	padding: 14px 18px;
+	border: 1px solid #b8cde8;
+	border-left: 4px solid #527cac;
+	border-radius: 12px;
+	background: #f5f9ff;
+	color: #263f68;
+	font-size: 15px;
+	line-height: 1.5;
+	text-align: left;
+	overflow-wrap: anywhere;
+}
+
 @media (width <= 600px) {
 	.page {
 		padding: 20px 16px;

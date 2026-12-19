@@ -1,6 +1,8 @@
-import type { IUser, TGender } from '../../types/account';
 import femaleAvatar from '../../assets/user-avatar-woman.png';
 import maleAvatar from '../../assets/user-avatar-man.png';
+
+import type { IUser, TGender } from '../../types/account';
+
 import styles from './UserInfo.module.scss';
 
 interface IUserInfoProps {
